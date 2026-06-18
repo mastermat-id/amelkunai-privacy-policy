@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebijakan Privasi - Amel Kunai</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent: #f35588;
+            --bg-dark: #0b0f19;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glow: rgba(0, 242, 254, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        /* Animated Background Blobs */
+        .bg-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            animation: float 20s infinite alternate;
+        }
+
+        .blob-1 {
+            top: -10%;
+            left: -10%;
+            width: 40vw;
+            height: 40vw;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .blob-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 45vw;
+            height: 45vw;
+            background: linear-gradient(135deg, #7f00ff, #e100ff);
+            animation-duration: 25s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 30px) scale(1.1); }
+        }
+
+        /* Glassmorphism Card Container */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        /* Language Switcher */
+        .lang-switch {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            display: flex;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 3px;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .lang-btn {
+            padding: 6px 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 20px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #0b0f19;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            margin-top: 20px;
+        }
+
+        .app-icon-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .app-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 22px;
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.2);
+            border: 2px solid rgba(0, 242, 254, 0.3);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .app-icon:hover {
+            transform: scale(1.08) rotate(3deg);
+            box-shadow: 0 15px 40px rgba(0, 242, 254, 0.4);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--text-main), #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--primary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Warning Highlight Cards */
+        .highlight-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .hl-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 18px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hl-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .hl-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .hl-card.no-data::before {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .hl-card.age::before {
+            background: linear-gradient(90deg, var(--accent), #ff8a00);
+        }
+
+        .hl-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .hl-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .hl-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Detail Sections */
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 8px;
+        }
+
+        .section h2::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 18px;
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .section p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        .section ul {
+            list-style: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            padding-left: 5px;
+        }
+
+        .section ul li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .section ul li::before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Footer Info */
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 30px;
+        }
+
+        .footer-org {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .footer-email {
+            font-size: 0.9rem;
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-email:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            margin-top: 15px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 24px;
+            }
+
+            .lang-switch {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin: 0 auto 30px auto;
+                width: max-content;
+            }
+
+            .highlight-container {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Animation -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Language Switcher Button -->
+        <div class="lang-switch" onclick="toggleLanguage()">
+            <button id="btn-id" class="lang-btn active">ID</button>
+            <button id="btn-en" class="lang-btn">EN</button>
+        </div>
+
+        <!-- Header -->
+        <header>
+            <div class="app-icon-container">
+                <img src="icon.png" alt="Amel Kunai Icon" class="app-icon">
+            </div>
+            <h1 id="app-title">Kebijakan Privasi</h1>
+            <div class="subtitle">Amel Kunai</div>
+        </header>
+
+        <!-- Highlights Grid -->
+        <div class="highlight-container">
+            <!-- No Data Storage -->
+            <div class="hl-card no-data">
+                <div class="hl-icon">🛡️</div>
+                <div class="hl-title" id="hl-nodata-title">100% Privasi Aman</div>
+                <div class="hl-desc" id="hl-nodata-desc">Kami tidak mengumpulkan, menyimpan, atau membagikan data pribadi atau data perangkat Anda apa pun.</div>
+            </div>
+
+            <!-- Age Target -->
+            <div class="hl-card age">
+                <div class="hl-icon">⚡</div>
+                <div class="hl-title" id="hl-age-title">Usia 13+ Tahun</div>
+                <div class="hl-desc" id="hl-age-desc">Game ini dirancang khusus dan diperuntukkan bagi pengguna berusia 13 tahun ke atas.</div>
+            </div>
+        </div>
+
+        <!-- Details -->
+        <main>
+            <!-- Section 1 -->
+            <div class="section">
+                <h2 id="sec1-title">Pengumpulan Informasi</h2>
+                <p id="sec1-p1">Game **Amel Kunai** dibangun dengan komitmen penuh terhadap privasi pengguna. Kami menekankan bahwa **kami tidak menyimpan, mengumpulkan, atau memproses data pribadi apa pun** milik Anda saat Anda memainkan game ini.</p>
+                <p id="sec1-p2">Game ini berjalan sepenuhnya secara lokal di perangkat Anda, tanpa memproses nama, lokasi, kontak, atau informasi sensitif lainnya.</p>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="section">
+                <h2 id="sec2-title">Batasan Usia Pengguna</h2>
+                <p id="sec2-p1">Game ini **diperuntukkan bagi pengguna yang telah berusia 13 tahun ke atas**. Kami tidak secara sengaja meminta, mengumpulkan, atau memproses informasi apa pun dari anak-anak di bawah usia 13 tahun. Jika Anda adalah orang tua atau wali dan mengetahui anak Anda bermain game ini, tidak ada data pribadi yang perlu Anda khawatirkan karena kami tidak mengumpulkan data apa pun.</p>
+            </div>
+
+            <!-- Section 3 -->
+            <div class="section">
+                <h2 id="sec3-title">Layanan Pihak Ketiga</h2>
+                <p id="sec3-p1">Untuk mendukung keberlangsungan game dan mengidentifikasi error aplikasi, game ini menggunakan beberapa layanan pihak ketiga. Layanan ini mungkin mengumpulkan informasi yang digunakan untuk mengidentifikasi perangkat Anda sesuai dengan kebijakan mereka masing-masing:</p>
+                <ul>
+                    <li id="sec3-li1">**Google Mobile Ads (AdMob):** Untuk menampilkan iklan yang relevan secara non-personal.</li>
+                    <li id="sec3-li2">**Firebase Crashlytics:** Untuk mencatat laporan crash secara anonim demi kestabilan performa game.</li>
+                </ul>
+            </div>
+
+            <!-- Section 4 -->
+            <div class="section">
+                <h2 id="sec4-title">Perubahan Kebijakan</h2>
+                <p id="sec4-p1">Kebijakan Privasi ini dapat diperbarui sewaktu-waktu. Perubahan apa pun akan dipublikasikan langsung di halaman ini, jadi kami menyarankan Anda untuk meninjau halaman ini secara berkala.</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-org">Master Mat Indonesia</div>
+            <a href="mailto:mastermat711@gmail.com" class="footer-email">mastermat711@gmail.com</a>
+            <div class="footer-copy" id="footer-copy">© 2026 Master Mat Indonesia. Hak Cipta Dilindungi.</div>
+        </footer>
+
+    </div>
+
+    <!-- Translations & Script -->
+    <script>
+        let currentLang = 'id';
+
+        const translations = {
+            id: {
+                title: "Kebijakan Privasi - Amel Kunai",
+                appTitle: "Kebijakan Privasi",
+                hlNodataTitle: "100% Privasi Aman",
+                hlNodataDesc: "Kami tidak mengumpulkan, menyimpan, atau membagikan data pribadi atau data perangkat Anda apa pun.",
+                hlAgeTitle: "Usia 13+ Tahun",
+                hlAgeDesc: "Game ini dirancang khusus dan diperuntukkan bagi pengguna berusia 13 tahun ke atas.",
+                sec1Title: "Pengumpulan Informasi",
+                sec1P1: "Game **Amel Kunai** dibangun dengan komitmen penuh terhadap privasi pengguna. Kami menekankan bahwa **kami tidak menyimpan, mengumpulkan, atau memproses data pribadi apa pun** milik Anda saat Anda memainkan game ini.",
+                sec1P2: "Game ini berjalan sepenuhnya secara lokal di perangkat Anda, tanpa memproses nama, lokasi, kontak, atau informasi sensitif lainnya.",
+                sec2Title: "Batasan Usia Pengguna",
+                sec2P1: "Game ini **diperuntukkan bagi pengguna yang telah berusia 13 tahun ke atas**. Kami tidak secara sengaja meminta, mengumpulkan, atau memproses informasi apa pun dari anak-anak di bawah usia 13 tahun. Jika Anda adalah orang tua atau wali dan mengetahui anak Anda bermain game ini, tidak ada data pribadi yang perlu Anda khawatirkan karena kami tidak mengumpulkan data apa pun.",
+                sec3Title: "Layanan Pihak Ketiga",
+                sec3P1: "Untuk mendukung keberlangsungan game dan mengidentifikasi error aplikasi, game ini menggunakan beberapa layanan pihak ketiga. Layanan ini mungkin mengumpulkan informasi yang digunakan untuk mengidentifikasi perangkat Anda sesuai dengan kebijakan mereka masing-masing:",
+                sec3Li1: "**Google Mobile Ads (AdMob):** Untuk menampilkan iklan yang relevan secara non-personal.",
+                sec3Li2: "**Firebase Crashlytics:** Untuk mencatat laporan crash secara anonim demi kestabilan performa game.",
+                sec4Title: "Perubahan Kebijakan",
+                sec4P1: "Kebijakan Privasi ini dapat diperbarui sewaktu-waktu. Perubahan apa pun akan dipublikasikan langsung di halaman ini, jadi kami menyarankan Anda untuk meninjau halaman ini secara berkala.",
+                footerCopy: "© 2026 Master Mat Indonesia. Hak Cipta Dilindungi."
+            },
+            en: {
+                title: "Privacy Policy - Amel Kunai",
+                appTitle: "Privacy Policy",
+                hlNodataTitle: "100% Safe Privacy",
+                hlNodataDesc: "We do not collect, store, or share any of your personal information or device data.",
+                hlAgeTitle: "Age 13+ Years",
+                hlAgeDesc: "This game is specifically designed and intended for users aged 13 and above.",
+                sec1Title: "Information Collection",
+                sec1P1: "The **Amel Kunai** game is built with a solid commitment to user privacy. We emphasize that **we do not store, collect, or process any personal data** belonging to you when you play this game.",
+                sec1P2: "This game runs entirely locally on your device, without processing your name, location, contacts, or any other sensitive information.",
+                sec2Title: "User Age Restrictions",
+                sec2P1: "This game is **intended for users who are 13 years of age or older**. We do not knowingly solicit, collect, or process any information from children under 13. If you are a parent or guardian and are aware that your child is playing this game, there is no personal data to worry about as we do not collect any data.",
+                sec3Title: "Third-Party Services",
+                sec3P1: "To support the game's sustainability and identify software faults, this game utilizes third-party services. These services may collect information used to identify your device in accordance with their respective privacy policies:",
+                sec3Li1: "**Google Mobile Ads (AdMob):** To display relevant, non-personal advertisements.",
+                sec3Li2: "**Firebase Crashlytics:** To log anonymous crash reports for maintaining game stability.",
+                sec4Title: "Policy Changes",
+                sec4P1: "This Privacy Policy may be updated from time to time. Any changes will be published directly on this page, so we advise you to review this page periodically.",
+                footerCopy: "© 2026 Master Mat Indonesia. All Rights Reserved."
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+
+            document.title = t.title;
+            document.getElementById('app-title').textContent = t.appTitle;
+            document.getElementById('hl-nodata-title').textContent = t.hlNodataTitle;
+            document.getElementById('hl-nodata-desc').textContent = t.hlNodataDesc;
+            document.getElementById('hl-age-title').textContent = t.hlAgeTitle;
+            document.getElementById('hl-age-desc').textContent = t.hlAgeDesc;
+
+            document.getElementById('sec1-title').textContent = t.sec1Title;
+            document.getElementById('sec1-p1').innerHTML = t.sec1P1.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            document.getElementById('sec1-p2').textContent = t.sec1P2;
+
+            document.getElementById('sec2-title').textContent = t.sec2Title;
+            document.getElementById('sec2-p1').innerHTML = t.sec2P1.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+            document.getElementById('sec3-title').textContent = t.sec3Title;
+            document.getElementById('sec3-p1').textContent = t.sec3P1;
+            document.getElementById('sec3-li1').innerHTML = t.sec3Li1.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            document.getElementById('sec3-li2').innerHTML = t.sec3Li2.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+            document.getElementById('sec4-title').textContent = t.sec4Title;
+            document.getElementById('sec4-p1').textContent = t.sec4P1;
+
+            document.getElementById('footer-copy').textContent = t.footerCopy;
+
+            // Toggle active buttons
+            document.getElementById('btn-id').classList.toggle('active', lang === 'id');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            
+            document.documentElement.lang = lang;
+        }
+
+        function toggleLanguage() {
+            setLanguage(currentLang === 'id' ? 'en' : 'id');
+        }
+
+        // Initialize to ID language by default
+        setLanguage('id');
+    </script>
+</body>
+</html>
